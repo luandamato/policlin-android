@@ -28,6 +28,10 @@
             android:name=".ui.activities.incometax.IncomeTaxActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.activities.scheduleCentral.ScheduleCentralActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
         <!-- ===================================================== -->
         <!-- LOGIN ACTIVITY (launcher) -->
         <!-- ===================================================== -->

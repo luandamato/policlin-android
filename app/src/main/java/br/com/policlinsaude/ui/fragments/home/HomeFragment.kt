@@ -15,6 +15,7 @@ import br.com.policlinsaude.ui.activities.home.MenuActivity
 import br.com.policlinsaude.ui.activities.login.LoginActivity
 import br.com.policlinsaude.ui.activities.notifications.NotificationActivity
 import br.com.policlinsaude.ui.activities.ownNetwork.OwnNetworkActivity
+import br.com.policlinsaude.ui.activities.scheduleCentral.ScheduleCentralActivity
 import br.com.policlinsaude.ui.activities.coparticipation.ResearchCoParticipationActivity
 import br.com.policlinsaude.ui.activities.healthInsuranceCard.HealthInsurancePhotoActivity
 import br.com.policlinsaude.ui.activities.factorExtractor.FactorExtractorActivity
@@ -198,6 +199,10 @@ class HomeFragment : BaseFragment() {
             }
             if (option == HomeOptionEnum.INCOME_TAX) {
                 IncomeTaxActivity.start(requireActivity())
+                return
+            }
+            if (option == HomeOptionEnum.SCHEDULE) {
+                ScheduleCentralActivity.start(requireActivity())
                 return
             }
             notMigrated()
