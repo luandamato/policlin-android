@@ -40,12 +40,8 @@ class PerfilFragment : Fragment() {
     private var _binding: FragmentPerfilBinding? = null
     private val binding get() = _binding!!
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        _binding = FragmentPerfilBinding.inflate(inflater, container, false)
-
-        val toolbar = binding.toolbar.toolbar
-        (activity as MenuActivity).setupFragmentToolbar(toolbar, R.string.title_perfil)
-
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
         photoPickerHelper = PhotoPickerHelper(
             fragment = this,
             onImageSelected = { bitmap, file ->
@@ -55,6 +51,13 @@ class PerfilFragment : Fragment() {
                 viewModel.onImagePickError()
             }
         )
+    }
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        _binding = FragmentPerfilBinding.inflate(inflater, container, false)
+
+        val toolbar = binding.toolbar.toolbar
+        (activity as MenuActivity).setupFragmentToolbar(toolbar, R.string.title_perfil)
 
         return binding.root
     }

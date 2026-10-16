@@ -45,8 +45,11 @@ class ProcessRequestFragment : Fragment() {
 
     private val adapter by lazy { ProcessRequestAdapter() }
 
-    private val imagePickerHelper by lazy {
-        PhotoPickerHelper(
+    private lateinit var imagePickerHelper: PhotoPickerHelper
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        imagePickerHelper = PhotoPickerHelper(
             fragment = this,
             onImageSelected = { bitmap, file ->
                 handleImage(file, bitmap)
@@ -545,4 +548,3 @@ class ProcessRequestFragment : Fragment() {
         const val BOTTOM_SHEET_TAG = "GUIDE_AUTHORIZER_BOTTOM_SHEET"
     }
 }
-

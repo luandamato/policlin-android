@@ -10,6 +10,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import java.io.File
+import java.io.FileOutputStream
 
 /**
  * Helper para seleção/tomada de imagem (câmera ou galeria).
@@ -46,8 +47,12 @@ class PhotoPickerHelper(
                 return@registerForActivityResult
             }
             try {
-                val bitmap = decodeAndValidateImage(file)
-                onImageSelected(bitmap, file)
+                // Fotos de câmeras atuais costumam exceder 2 MB; re-encode para JPEG
+                // otimizado (máx. 1920x1080) para não rejeitar o anexo no fluxo.
+                val optimizedFile = reencodeCameraPhoto(file)
+                file.delete()
+                val bitmap = decodeAndValidateImage(optimizedFile)
+                onImageSelected(bitmap, optimizedFile)
             } catch (e: Exception) {
                 file.delete()
                 onError(e.message ?: "Não foi possível processar a foto tirada.")
@@ -105,6 +110,58 @@ class PhotoPickerHelper(
         }
     }
 
+    /**
+     * Re-encode da foto capturada para JPEG otimizado (máx. 1920x1080, qualidade 85),
+     * garantindo que o arquivo final fique dentro do limite de 2 MB do fluxo de anexos.
+     */
+    private fun reencodeCameraPhoto(source: File): File {
+        val decoded = decodeScaledBitmap(source.absolutePath)
+            ?: throw IllegalArgumentException(
+                "Não foi possível interpretar a foto capturada. Tente novamente."
+            )
+
+        val ratio = minOf(
+            MAX_CAMERA_WIDTH.toDouble() / decoded.width,
+            MAX_CAMERA_HEIGHT.toDouble() / decoded.height,
+            1.0
+        )
+        val targetW = (decoded.width * ratio).toInt().coerceAtLeast(1)
+        val targetH = (decoded.height * ratio).toInt().coerceAtLeast(1)
+        val scaled = if (ratio < 1.0) {
+            Bitmap.createScaledBitmap(decoded, targetW, targetH, true)
+        } else {
+            decoded
+        }
+
+        val context = fragment.requireContext()
+        val optimized = File.createTempFile("camera_optimized_", ".jpg", context.cacheDir)
+        try {
+            FileOutputStream(optimized).use { output ->
+                scaled.compress(Bitmap.CompressFormat.JPEG, 85, output)
+            }
+        } finally {
+            if (scaled !== decoded) scaled.recycle()
+            decoded.recycle()
+        }
+        return optimized
+    }
+
+    /** Decode com amostragem (inSampleSize) para evitar OOM em fotos grandes da câmera. */
+    private fun decodeScaledBitmap(path: String): Bitmap? {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(path, bounds)
+
+        var sampleSize = 1
+        while (bounds.outWidth / (sampleSize * 2) >= MAX_CAMERA_WIDTH ||
+            bounds.outHeight / (sampleSize * 2) >= MAX_CAMERA_HEIGHT
+        ) {
+            sampleSize *= 2
+        }
+
+        val options = BitmapFactory.Options().apply { inSampleSize = sampleSize }
+        return BitmapFactory.decodeFile(path, options)
+    }
+
     private fun copyUriToCache(uri: Uri): File {
         val context = fragment.requireContext()
         val mimeType = context.contentResolver.getType(uri)
@@ -144,5 +201,7 @@ class PhotoPickerHelper(
     companion object {
         private const val MAX_FILE_SIZE = 2L * 1024L * 1024L
         private const val MIN_IMAGE_SIZE = 100
+        private const val MAX_CAMERA_WIDTH = 1920
+        private const val MAX_CAMERA_HEIGHT = 1080
     }
 }

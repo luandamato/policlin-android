@@ -54,31 +54,31 @@ class AppRepository {
         request { serviceApiappRest.getCities(body) }
 
     suspend fun onPostGuideAuthorizer(body: ProcessRequestModel): GuideAuthorizerRequestResponseModel =
-        request { serviceMappApi.postGuideAuthorizer(body) }
+        request { serviceApiappRest.postGuideAuthorizer(body) }
 
     suspend fun onPostGuideAuthorizerPhotos(body: ProcessRequestPhotosModel): ProcessResponsePhotosModel =
         request { serviceApiappRest.postGuideAuthorizerPhotos(body) }
 
     suspend fun onPostGuideAuthorizerCancel(body: GuideAuthorizerRequestCancelModel): GuideAuthorizerResponseCancelModel =
-        request { serviceMappApi.postGuideAuthorizerCancel(body) }
+        request { serviceApiappRest.postGuideAuthorizerCancel(body) }
 
     suspend fun onPostRequestDeadlines(body: CityRequestModel): ResponseDeadlineModel =
-        request { serviceMappApi.postRequestDeadline(body) }
+        request { serviceApiappRest.postRequestDeadline(body) }
 
     suspend fun onPostGuideDetails(body: GuideAuthorizerRequestCancelModel): GuideAuthorizerRequestResponseModel =
-        request { serviceMappApi.postGuideDetails(body) }
+        request { serviceApiappRest.postGuideDetails(body) }
 
     suspend fun onPostGuidePictures(body: GuideAuthorizerRequestCancelModel): GuideAuthorizerResponsePicturesDetailsModel =
-        request { serviceMappApi.postGuidePictures(body) }
+        request { serviceApiappRest.postGuidePictures(body) }
 
     suspend fun onPostGuideQuestions(body: GuideAuthorizerRequestCancelModel): GuideAuthorizerQuestionsModel =
-        request { serviceMappApi.postGuideQuestions(body) }
+        request { serviceApiappRest.postGuideQuestions(body) }
 
     suspend fun onPostGuide(body: GuideAuthorizerRequestCancelModel): GuideModel =
-        request { serviceMappApi.postGuide(body) }
+        request { serviceApiappRest.postGuide(body) }
 
     suspend fun onPostGuideAnswer(body: ProcessRequestSendAnswerModel): ComumModel =
-        request { serviceMappApi.postGuideAnswer(body) }
+        request { serviceApiappRest.postGuideAnswer(body) }
 
     suspend fun onPostGuideAnswerAttachment(body: ProcessRequestSendAnswerAttachmentModel): ComumModel =
         request { serviceApiappRest.postGuideAnswerAttachment(body) }
