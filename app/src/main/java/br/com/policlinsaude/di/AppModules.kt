@@ -26,6 +26,7 @@ import br.com.policlinsaude.ui.fragments.units.UnitsViewModel
 import br.com.policlinsaude.ui.fragments.tickets.TicketViewModel
 import br.com.policlinsaude.ui.activities.incometax.IncomeTaxViewModel
 import br.com.policlinsaude.ui.activities.scheduleCentral.ScheduleCentralViewModel
+import br.com.policlinsaude.ui.activities.guidAuthorizer.GuideAuthorizerViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
@@ -37,6 +38,7 @@ import org.koin.dsl.module
  * e os ViewModels das features.
  */
 val appModules = module {
+    viewModel { GuideAuthorizerViewModel(get(), get()) }
     single { AppRepository() }
     single { SessionManager(androidContext()) }
 

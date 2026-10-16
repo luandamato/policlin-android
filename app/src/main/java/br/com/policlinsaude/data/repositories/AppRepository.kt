@@ -48,10 +48,10 @@ class AppRepository {
     // AUTORIZADOR / GUIAS
     // =====================================================================
     suspend fun onGetGuideAuthorizer(body: GuideAuthorizerRequestModel): GuideAuthorizerResponseModel =
-        request { serviceMappApi.getGuideAuthorizer(body) }
+        request { serviceApiappRest.getGuideAuthorizer(body) }
 
     suspend fun onGetCities(body: CityRequestModel): CitiesResponseModel =
-        request { serviceMappApi.getCities(body) }
+        request { serviceApiappRest.getCities(body) }
 
     suspend fun onPostGuideAuthorizer(body: ProcessRequestModel): GuideAuthorizerRequestResponseModel =
         request { serviceMappApi.postGuideAuthorizer(body) }

@@ -22,6 +22,7 @@ import br.com.policlinsaude.ui.activities.factorExtractor.FactorExtractorActivit
 import br.com.policlinsaude.ui.activities.incometax.IncomeTaxActivity
 import br.com.policlinsaude.ui.activities.favorites.FavoritesActivity
 import br.com.policlinsaude.ui.activities.token.TokenActivity
+import br.com.policlinsaude.ui.activities.guidAuthorizer.GuideAuthorizerActivity
 import br.com.policlinsaude.ui.activities.tickets.TicketsActivity
 import br.com.policlinsaude.ui.dialogs.DialogHelper
 import br.com.policlinsaude.ui.views.BaseFragment
@@ -203,6 +204,10 @@ class HomeFragment : BaseFragment() {
             }
             if (option == HomeOptionEnum.SCHEDULE) {
                 ScheduleCentralActivity.start(requireActivity())
+                return
+            }
+            if (option == HomeOptionEnum.GUIDE_AUTHORIZER) {
+                GuideAuthorizerActivity.start(requireActivity())
                 return
             }
             notMigrated()
