@@ -39,6 +39,7 @@ object RetrofitProvider {
             .readTimeout(timeout, TimeUnit.SECONDS)
             .writeTimeout(timeout, TimeUnit.SECONDS)
             .callTimeout(timeout, TimeUnit.SECONDS)
+            .retryOnConnectionFailure(true)
 
         interceptors.forEach { clientBuilder.addInterceptor(it) }
 

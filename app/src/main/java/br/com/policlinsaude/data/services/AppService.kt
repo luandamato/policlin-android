@@ -4,6 +4,7 @@ import br.com.policlinsaude.data.models.*
 import br.com.policlinsaude.domain.models.UserConnected
 import br.com.policlinsaude.domain.models.ValidateButtonBody
 import br.com.policlinsaude.domain.models.ValidateButtons
+import br.com.policlinsaude.util.helpers.InvalidData
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.Field
@@ -178,10 +179,10 @@ interface AppService {
     suspend fun getMedicalGuideOptions(): Response<JsonMedicalGuideOptionsResponse>
     @GET("MAPP_Retorna_GuiaMedicov4")
     suspend fun getMedicalGuideList(
-        @Query("Codigo_Plano") codePlan: Int,
-        @Query("Codigo_Cidade") codeCity: Int,
-        @Query("Codigo_Especialidade_Servico") codeSpecialityService: Int,
-        @Query("RedePropria") ownNetwork: Int,
+        @Query("Codigo_Plano") codePlan: Int? = null,
+        @Query("Codigo_Cidade") codeCity: Int? = null,
+        @Query("Codigo_Especialidade_Servico") codeSpecialityService: Int? = null,
+        @Query("RedePropria") ownNetwork: Int? = null,
         @Query("locLatitude") latitude: Double? = null,
         @Query("locLongitude") longitude: Double? = null,
         @Query("FilAvanc_ClasseProfissional") professionalClassOption: String? = null,

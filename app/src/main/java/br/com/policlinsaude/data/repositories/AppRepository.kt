@@ -153,7 +153,7 @@ class AppRepository {
         request { serviceMappApi.getMedicalGuideOptions() }
 
     suspend fun onGetMedicalGuideList(
-        codePlan: Int, codeCity: Int, codeSpecialityService: Int, ownNetwork: Int,
+        codePlan: Int?, codeCity: Int?, codeSpecialityService: Int?, ownNetwork: Int,
         latitude: Double?, longitude: Double?, professionalClassOption: String?, serviceMappApiTypeOption: String?,
         establishmentType: String?, specialityType: String?, addressFilter: String?, neighborhoodFilter: String?,
         zipcodeFilter: String?, numberOnBoardFilter: String?, profFantasyFilter: String?, cnpjFilter: String?,
@@ -167,7 +167,6 @@ class AppRepository {
                 cnpjFilter, phonesFilter, qualificationsSearch, token
             )
         }
-
     suspend fun onGetMedicalGuideDetails(proUF: String, prsCod: String, proCls: String, proCod: String): JsonMedicalGuidePlansResponse =
         request { serviceMappApi.getMedicalGuideDetails(proUF, prsCod, proCls, proCod) }
 

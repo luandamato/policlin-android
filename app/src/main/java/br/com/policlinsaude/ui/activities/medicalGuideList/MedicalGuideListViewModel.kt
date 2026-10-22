@@ -71,7 +71,7 @@ class MedicalGuideListViewModel(
                     profFantasyFilter = normalizeString(request.profFantasy),
                     cnpjFilter = normalizeString(request.cnpj),
                     phonesFilter = normalizeString(request.phones),
-                    qualificationsSearch = request.qualificationsSearch,
+                    qualificationsSearch = normalizeString(request.qualificationsSearch),
                     token = sessionManager.getToken().takeIf { it.isNotEmpty() }
                 ).toPresentationMedicalGuideList()
 
@@ -101,8 +101,8 @@ class MedicalGuideListViewModel(
         _event.value = MedicalGuideListEvent.GoToMaps(establishments)
     }
 
-    private fun normalizeInt(value: Int): Int =
-        if (value == InvalidData.UNINITIALIZED.getInt()) 0 else value
+    private fun normalizeInt(value: Int): Int? =
+        if (value == InvalidData.UNINITIALIZED.getInt()) null else value
 
     private fun normalizeString(value: String?): String? =
         value?.takeIf { it.isNotEmpty() && it != InvalidData.UNINITIALIZED.getString() }
