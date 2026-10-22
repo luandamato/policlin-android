@@ -112,6 +112,17 @@
             android:name=".ui.activities.guidAuthorizer.GuideAuthorizerActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+        <!-- ===================================================== -->
+        <!-- GUIA MÉDICO -->
+        <!-- ===================================================== -->
+        <activity
+            android:name=".ui.activities.medicalGuideOptions.MedicalGuideOptionsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.activities.medicalGuideList.MedicalGuideListActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

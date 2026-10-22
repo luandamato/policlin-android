@@ -21,6 +21,7 @@ import br.com.policlinsaude.ui.activities.healthInsuranceCard.HealthInsurancePho
 import br.com.policlinsaude.ui.activities.factorExtractor.FactorExtractorActivity
 import br.com.policlinsaude.ui.activities.incometax.IncomeTaxActivity
 import br.com.policlinsaude.ui.activities.favorites.FavoritesActivity
+import br.com.policlinsaude.ui.activities.medicalGuideOptions.MedicalGuideOptionsActivity
 import br.com.policlinsaude.ui.activities.token.TokenActivity
 import br.com.policlinsaude.ui.activities.guidAuthorizer.GuideAuthorizerActivity
 import br.com.policlinsaude.ui.activities.tickets.TicketsActivity
@@ -184,6 +185,10 @@ class HomeFragment : BaseFragment() {
             }
             if (option == HomeOptionEnum.OWN_NETWORK) {
                 OwnNetworkActivity.start(requireActivity())
+                return
+            }
+            if (option == HomeOptionEnum.MEDICAL_GUIDE) {
+                MedicalGuideOptionsActivity.start(requireActivity())
                 return
             }
             if (option == HomeOptionEnum.FACTOR_EXTRACTOR) {
