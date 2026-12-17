@@ -67,7 +67,7 @@ class UnitsAdapter(
         }
     }
 
-    override fun getItemCount(): Int = items.size + 1
+    override fun getItemCount(): Int = items.size + if (qualifications.isNotEmpty()) 1 else 0
 
     inner class UnitsViewHolder(private val binding: ListItemUnitsBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(establishment: PresentationEstablishment) {

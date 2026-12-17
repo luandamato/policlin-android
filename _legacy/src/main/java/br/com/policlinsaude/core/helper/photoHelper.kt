@@ -127,7 +127,6 @@ class PhotoPickerHelper(
     }
 
     private fun openGallery() {
-        // GetContent não exige READ_EXTERNAL_STORAGE nem READ_MEDIA_IMAGES.
         galleryLauncher.launch("image/*")
     }
 

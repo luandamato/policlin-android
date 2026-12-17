@@ -18,10 +18,10 @@ android {
         applicationId 'br.com.policlinsaude'
 
         minSdk 24
-        targetSdk 35
+        targetSdk 36
 
-        versionCode 61
-        versionName "2.0"
+        versionCode 65
+        versionName "2.0.01"
 
         multiDexEnabled true
 
