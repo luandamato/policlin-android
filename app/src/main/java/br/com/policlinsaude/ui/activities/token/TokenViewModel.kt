@@ -31,6 +31,8 @@ class TokenViewModel(
     var serviceToken = ""
     var validade = 2
     var dependents: MutableList<BeneficiarioModel> = arrayListOf()
+    var selectedUser: BeneficiarioModel? = null
+        private set
 
     private val _loading = MutableLiveData(false)
     val loading: LiveData<Boolean> = _loading
@@ -49,8 +51,13 @@ class TokenViewModel(
                         response.msgExterna.takeIf { it.isNotBlank() } ?: "Não foi possível carregar os beneficiarios."
                     )
                 } else {
-                    setUser(response.listaBeneficiario.first())
                     dependents = response.listaBeneficiario
+                    // Mantém o beneficiário já selecionado (se ainda existir na lista);
+                    // caso contrário, seleciona o primeiro da lista.
+                    val currentUser = selectedUser?.let { selected ->
+                        dependents.firstOrNull { it.ordem == selected.ordem }
+                    }
+                    setUser(currentUser ?: dependents.first())
                     _event.value = TokenEvent.SetDependents(response.listaBeneficiario)
                 }
             } catch (e: Exception) {
@@ -88,6 +95,7 @@ class TokenViewModel(
     }
 
     fun setUser(user: BeneficiarioModel){
+        this.selectedUser = user
         this.ordem = user.ordem
         _event.value = TokenEvent.SetUser(user)
     }

@@ -62,18 +62,18 @@ fun String.toHHMMSS(): String {
 
 /** Nome do mês (1..12) em pt-BR. */
 fun Int.getMonthName(): String = when (this) {
-    Calendar.JANUARY -> "Janeiro"
-    Calendar.FEBRUARY -> "Fevereiro"
-    Calendar.MARCH -> "Março"
-    Calendar.APRIL -> "Abril"
-    Calendar.MAY -> "Maio"
-    Calendar.JUNE -> "Junho"
-    Calendar.JULY -> "Julho"
-    Calendar.AUGUST -> "Agosto"
-    Calendar.SEPTEMBER -> "Setembro"
-    Calendar.OCTOBER -> "Outubro"
-    Calendar.NOVEMBER -> "Novembro"
-    Calendar.DECEMBER -> "Dezembro"
+    1 -> "Janeiro"
+    2 -> "Fevereiro"
+    3 -> "Março"
+    4 -> "Abril"
+    5 -> "Maio"
+    6 -> "Junho"
+    7 -> "Julho"
+    8 -> "Agosto"
+    9 -> "Setembro"
+    10 -> "Outubro"
+    11 -> "Novembro"
+    12 -> "Dezembro"
     else -> this.toString()
 }
 

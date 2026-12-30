@@ -5,9 +5,11 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.recyclerview.widget.LinearLayoutManager
 import br.com.policlinsaude.R
 import br.com.policlinsaude.data.models.BeneficiarioModel
 import br.com.policlinsaude.databinding.FragmentTokenBeneficiariosBinding
+import br.com.policlinsaude.ui.activities.token.TokenEvent
 import br.com.policlinsaude.ui.activities.token.TokenViewModel
 import com.policlinsaude.newfeature.features.Token.ui.adapters.DependetAdapter
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
@@ -34,20 +36,37 @@ class TokenBeneficiariosFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupViews()
+        setupObservables()
     }
 
     private fun setupViews() {
 //        (activity as TokenActivity).showBackButton()
-        setupRecycler(viewModel.dependents)
+        setupRecycler()
+        viewModel.getUsers()
     }
 
-    private fun setupRecycler(guides: MutableList<BeneficiarioModel>?) {
+    private fun setupRecycler() {
         with(binding) {
+            recyclerView.layoutManager = LinearLayoutManager(requireContext())
             recyclerView.adapter = adapter
-            adapter.update(guides)
+            adapter.update(viewModel.dependents)
             adapter.setOnClickListener = {
                 viewModel.setUser(it!!)
                 requireActivity().onBackPressed()
+            }
+        }
+    }
+
+    private fun setupObservables() {
+        viewModel.event.observe(viewLifecycleOwner) { event ->
+            when (event) {
+                is TokenEvent.SetDependents -> {
+                    adapter.update(event.dependents)
+                }
+                is TokenEvent.ShowError -> {
+                    // Erro pode ser tratado aqui se necessário, ex: mostrar toast/dialog
+                }
+                else -> {}
             }
         }
     }

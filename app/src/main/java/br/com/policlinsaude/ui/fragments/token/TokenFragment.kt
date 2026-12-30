@@ -58,8 +58,16 @@ class TokenFragment : Fragment() {
     }
 
     private fun verifyDependets(){
-        binding.linearBeneficiaryData.isVisible = false
-        viewModel.getUsers()
+        val selectedUser = viewModel.selectedUser
+        if (selectedUser != null && viewModel.dependents.isNotEmpty()) {
+            // Dados já carregados (ex.: voltando da lista de beneficiários):
+            // restaura a seleção atual sem buscar novamente e sem sobrescrevê-la.
+            onSetUser(selectedUser)
+            onDependents(viewModel.dependents)
+        } else {
+            binding.linearBeneficiaryData.isVisible = false
+            viewModel.getUsers()
+        }
     }
 
     private fun setupListeners() {
