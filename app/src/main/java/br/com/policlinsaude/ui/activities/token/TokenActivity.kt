@@ -30,8 +30,7 @@ class TokenActivity : BaseActivity() {
         binding = ActivityTokenBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        setSupportActionBar(binding.tokenToolbar.toolbar)
-        supportActionBar?.title = getString(R.string.title_research_co_participation)
+        setupToolbarWithTitle(binding.tokenToolbar.toolbar, R.string.title_token)
 
         if (savedInstanceState == null) {
             supportFragmentManager.beginTransaction()

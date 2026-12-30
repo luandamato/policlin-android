@@ -49,7 +49,7 @@ class HealthInsurancePhotoActivity : BaseActivity() {
         binding = ActivityHealthInsurancePhotoBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        setupToolbar(binding.toolbar)
+        setupToolbarWithTitle(binding.toolbar, R.string.title_health_insurance)
 
         adapter = PhotoPageAdapter(this)
         binding.viewPagerPhoto.adapter = adapter

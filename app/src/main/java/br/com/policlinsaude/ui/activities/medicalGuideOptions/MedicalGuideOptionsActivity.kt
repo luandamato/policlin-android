@@ -131,7 +131,7 @@ class MedicalGuideOptionsActivity : BaseActivity() {
         // Primeiro render com dados vazios (mesmo comportamento do legado).
         showMedicalGuideOptions(PresentationMedicalGuideOptions(), null)
 
-        setupToolbar(binding.toolbar.toolbar)
+        setupToolbarWithTitle(binding.toolbar.toolbar, R.string.title_medical_guide)
         observeViewModel()
         setOnClickListeners()
         viewModel.loadLocationPreference()

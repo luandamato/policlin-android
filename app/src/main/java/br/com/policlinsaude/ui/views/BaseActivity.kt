@@ -4,6 +4,7 @@ import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.view.View
+import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
@@ -12,6 +13,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import br.com.policlinsaude.R
 import br.com.policlinsaude.ui.dialogs.DialogHelper
 
 /**
@@ -63,6 +65,21 @@ abstract class BaseActivity : AppCompatActivity() {
             setDisplayHomeAsUpEnabled(true)
             setHomeButtonEnabled(true)
         }
+    }
+
+    /**
+     * Configura a toolbar com o título da rota (nome do botão/card clicado na home)
+     * e equaliza a fonte/tamanho de todos os títulos das rotas.
+     */
+    protected fun setupToolbarWithTitle(toolbar: Toolbar, @StringRes titleRes: Int) {
+        setupToolbar(toolbar)
+        supportActionBar?.title = getString(titleRes)
+        equalizeToolbarTitleSize(toolbar)
+    }
+
+    private fun equalizeToolbarTitleSize(toolbar: Toolbar) {
+        // O título da Toolbar é o TextView de índice 0 quando não há views customizadas à frente.
+        (toolbar.getChildAt(0) as? TextView)?.textSize = resources.getDimension(R.dimen.toolbar_title_size)
     }
 
     override fun onOptionsItemSelected(item: android.view.MenuItem): Boolean {

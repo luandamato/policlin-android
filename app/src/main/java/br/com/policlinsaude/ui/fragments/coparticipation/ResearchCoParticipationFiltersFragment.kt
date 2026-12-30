@@ -60,7 +60,6 @@ class ResearchCoParticipationFiltersFragment : Fragment() {
     }
 
     private fun setupViews() {
-        (activity as? ResearchCoParticipationActivity)?.showBackButton()
 
         with(binding) {
             textviewRcpSelectCode.text = viewModel.optionComboOneSelection

@@ -48,7 +48,7 @@ class FavoritesActivity : BaseActivity(), FavoritesAdapter.OnItemClickListener {
         binding = ActivityFavoritesBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        setupToolbar(binding.toolbar.toolbar)
+        setupToolbarWithTitle(binding.toolbar.toolbar, R.string.title_favorites)
 
         setupRecyclerView()
         observeViewModel()

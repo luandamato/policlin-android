@@ -8,4 +8,7 @@
     <dimen name="margin_vertical_spacing_default">8dp</dimen>
     <dimen name="margin_extra_large">32dp</dimen>
     <dimen name="nav_header_vertical_spacing">8dp</dimen>
+
+    <!-- Tamanho padrão (em sp) do título da toolbar das rotas dos cards da home. -->
+    <dimen name="toolbar_title_size">6sp</dimen>
 </resources>

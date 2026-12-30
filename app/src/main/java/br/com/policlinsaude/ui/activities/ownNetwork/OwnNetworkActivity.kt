@@ -51,7 +51,7 @@ class OwnNetworkActivity : BaseActivity() {
         binding = ActivityOwnNetworkBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        setupToolbar(binding.toolbar.toolbar)
+        setupToolbarWithTitle(binding.toolbar.toolbar, R.string.title_own_network)
         bindTabs()
         observeViewModel()
 

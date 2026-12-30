@@ -49,8 +49,8 @@ class FactorExtractorActivity : BaseActivity() {
 
         contentBinding = FragmentFactorExtractorBinding.inflate(layoutInflater, binding.fragmentContainer, true)
 
-        setSupportActionBar(binding.factorExtractorToolbar.toolbar)
-        supportActionBar?.title = getString(R.string.title_factor_extractor)
+        setupToolbarWithTitle(binding.factorExtractorToolbar.toolbar, R.string.title_factor_extractor)
+
         viewModel.isCoPartFm = intent.getBooleanExtra(EXTRA_CO_PART_FM, false)
 
         viewModel.onGetFactorsExtractorsYears()
@@ -61,7 +61,6 @@ class FactorExtractorActivity : BaseActivity() {
     }
 
     private fun setupViews() {
-        showBackButton()
         contentBinding.textviewFeEmptyFilter.text = HtmlCompat.fromHtml(
             getString(R.string.factor_extractor_empty_filter),
             HtmlCompat.FROM_HTML_MODE_LEGACY
@@ -226,12 +225,5 @@ class FactorExtractorActivity : BaseActivity() {
 
     private fun hideLoading() {
         contentBinding.progressBarTickets.isVisible = false
-    }
-
-    fun showBackButton() {
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        binding.factorExtractorToolbar.toolbar.setNavigationOnClickListener {
-            onBackPressedDispatcher.onBackPressed()
-        }
     }
 }

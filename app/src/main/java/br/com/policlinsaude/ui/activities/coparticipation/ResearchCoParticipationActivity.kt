@@ -44,7 +44,8 @@ class ResearchCoParticipationActivity : BaseActivity() {
         binding = ActivityResearchCoParticipationBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        setSupportActionBar(binding.researchCoParticipationToolbar.toolbar)
+        setupToolbarWithTitle(binding.researchCoParticipationToolbar.toolbar, R.string.title_research_co_participation)
+
         supportActionBar?.title = getString(R.string.title_research_co_participation)
 
         viewModel.isCoPartFm = intent.getBooleanExtra(EXTRA_CO_PART_FM, false)
@@ -55,15 +56,6 @@ class ResearchCoParticipationActivity : BaseActivity() {
                 .commit()
         }
     }
-
-    fun showBackButton() {
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        binding.researchCoParticipationToolbar.toolbar.setNavigationOnClickListener {
-            onBackPressedDispatcher.onBackPressed()
-        }
-    }
-
-    fun toolbar() = binding.researchCoParticipationToolbar.toolbar
 
     /** Navegação (UI): Filtros → Itens após resultado da pesquisa. */
     fun showItems(details: ArrayList<CoParticipationItemsDetails>) {

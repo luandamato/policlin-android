@@ -40,11 +40,7 @@ class ScheduleCentralActivity : BaseActivity() {
         binding = ActivityScheduleCentralBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        setSupportActionBar(binding.centralToolbar.toolbar)
-        supportActionBar?.title = getString(R.string.title_schedule_central)
-
-        // Mesmo ajuste visual do legado: título da toolbar em 16sp.
-        (binding.centralToolbar.toolbar.getChildAt(0) as? TextView)?.textSize = 16f
+        setupToolbarWithTitle(binding.centralToolbar.toolbar, R.string.title_schedule_central)
 
         setupViews()
         setupListeners()

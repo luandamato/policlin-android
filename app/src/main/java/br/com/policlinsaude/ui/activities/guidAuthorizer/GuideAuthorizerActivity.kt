@@ -43,11 +43,9 @@ class GuideAuthorizerActivity : BaseActivity() {
         binding = ActivityGuideAuthorizerBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        setSupportActionBar(binding.guideAuthorizerToolbar.toolbar)
+        setupToolbarWithTitle(binding.guideAuthorizerToolbar.toolbar, R.string.title_guide_authorizer)
 
         viewModel.isFromActivity = true
-
-        (binding.guideAuthorizerToolbar.toolbar.getChildAt(0) as TextView).textSize = 14f
 
         if (savedInstanceState == null) {
             supportFragmentManager.beginTransaction()

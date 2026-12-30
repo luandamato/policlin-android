@@ -68,7 +68,8 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
     <!-- Manifest Strings -->
-    <string name="title_health_insurance">Plano de Saúde</string>
+    <string name="title_health_insurance">Carteirinha</string>
+    <string name="title_tickets">2ª Via de Boletos</string>
     <string name="title_medical_guide">Guia Médico</string>
     <string name="title_medical_guide_list">Lista Guia Médico</string>
     <string name="title_medical_guide_details">Detalhes Guia Médico</string>
@@ -287,5 +288,7 @@
 
     <!-- EXTRATO -->
     <string name="title_factor_extractor">Extrato de Coparticipação</string>
+    <string name="title_guide_authorizer">Autorizador de Guias</string>
+    <string name="title_token">Gerar Token</string>
 
 </resources>

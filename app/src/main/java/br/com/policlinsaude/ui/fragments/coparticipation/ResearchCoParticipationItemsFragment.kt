@@ -87,7 +87,6 @@ class ResearchCoParticipationItemsFragment : Fragment() {
     }
 
     private fun setupView() {
-        (activity as? ResearchCoParticipationActivity)?.showBackButton()
         binding.recyclerViewFactorExtractorDetail.adapter = adapter
         adapter.update(details)
     }

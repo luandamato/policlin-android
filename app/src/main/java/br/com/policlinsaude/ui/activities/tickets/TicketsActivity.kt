@@ -37,7 +37,7 @@ class TicketsActivity : BaseActivity() {
         binding = ActivityTicketsBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        setSupportActionBar(binding.ticketToolbar.toolbar)
+        setupToolbarWithTitle(binding.ticketToolbar.toolbar, R.string.title_tickets)
 
         if (savedInstanceState == null) {
             supportFragmentManager.beginTransaction()
