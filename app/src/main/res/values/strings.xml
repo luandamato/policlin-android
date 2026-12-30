@@ -201,6 +201,8 @@
     <string name="text_phone_invalid">Telefone inválido</string>
     <string name="text_image_pick_error">Erro ao selecionar imagem</string>
     <string name="text_image_chooser_title">Selecionar Imagem</string>
+    <string name="text_foto_camera">Tirar foto</string>
+    <string name="text_foto_galeria">Abrir galeria</string>
     <string name="text_permissions_needed">Permissões necessárias</string>
     <string name="text_location_not_enabled">Localização não habilitada</string>
     <string name="title_no_internet_connection">Sem conexão com a internet</string>

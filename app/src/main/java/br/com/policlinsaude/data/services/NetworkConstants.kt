@@ -15,7 +15,7 @@ object NetworkConstants {
      * (Antes se leía de `androidx.multidex.BuildConfig.VERSION_NAME`, que es un
      * stub con valor vacío — por eso el header iba siempre vacío.)
      */
-    const val APP_VERSION = "2.0.01"
+    const val APP_VERSION = "2.0.02"
 
     /** Base principal (stack novo / outros endpoints). */
     const val BASE_URL = "http://policlinsaude.com.br/mapp/api/"

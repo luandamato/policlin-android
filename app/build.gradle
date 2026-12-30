@@ -20,8 +20,8 @@ android {
         minSdk 24
         targetSdk 36
 
-        versionCode 65
-        versionName "2.0.01"
+        versionCode 66
+        versionName "2.0.02"
 
         multiDexEnabled true
 

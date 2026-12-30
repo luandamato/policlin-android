@@ -21,6 +21,7 @@ import br.com.policlinsaude.ui.fragments.perfil.PerfilFragment
 import br.com.policlinsaude.ui.fragments.preferences.PreferencesFragment
 import br.com.policlinsaude.ui.fragments.units.UnitsFragment
 import br.com.policlinsaude.ui.views.BaseActivity
+import br.com.policlinsaude.util.extensions.getBitmapFromImage
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import androidx.core.net.toUri
 
@@ -57,8 +58,14 @@ class MenuActivity : BaseActivity(), OnMenuItemClickListener {
         setupListeners()
         observeViewModel()
 
-        viewModel.loadCurrentPerson()
         showHomeFragment()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Recarrega a pessoa a cada retorno para refletir alterações feitas em outras telas
+        // (ex.: nova foto de perfil em PerfilFragment).
+        viewModel.loadCurrentPerson()
     }
 
     // =====================================================================
@@ -136,6 +143,7 @@ class MenuActivity : BaseActivity(), OnMenuItemClickListener {
             person?.let {
                 binding.navHeader.nameTextView.text = it.name
                 binding.navHeader.planTextView.text = it.descriptionPlan
+                setDrawerProfilePhoto(it.photo)
             }
         }
 
@@ -156,6 +164,19 @@ class MenuActivity : BaseActivity(), OnMenuItemClickListener {
     // =====================================================================
     // Navegación (UI)
     // =====================================================================
+    /**
+     * Exibe a foto do perfil (Base64) no cabeçalho do drawer.
+     * Mantém o placeholder padrão do layout quando não há foto ou ela é inválida.
+     */
+    private fun setDrawerProfilePhoto(photo: String) {
+        if (photo.isEmpty()) return
+        try {
+            binding.navHeader.profilePictureImageView.setImageBitmap(photo.getBitmapFromImage())
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
     override fun onClick(menuItem: MenuOptionEnum) {
         binding.drawerLayout.closeDrawer(GravityCompat.START)
 

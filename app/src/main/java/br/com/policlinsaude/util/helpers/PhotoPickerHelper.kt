@@ -9,6 +9,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
+import br.com.policlinsaude.R
+import br.com.policlinsaude.ui.dialogs.BottomSheetCommon
 import java.io.File
 import java.io.FileOutputStream
 
@@ -76,8 +78,36 @@ class PhotoPickerHelper(
         when (mode) {
             Mode.CAMERA -> openCameraWithPermission()
             Mode.GALLERY -> openGallery()
-            Mode.CAMERA_AND_GALLERY -> openGallery()
+            Mode.CAMERA_AND_GALLERY -> showChooser()
         }
+    }
+
+    /**
+     * Apresenta um BottomSheet para o usuário escolher a origem da imagem:
+     * câmera (foto na hora), galeria ou cancelar.
+     * Reaproveita o [BottomSheetCommon] já existente no app.
+     */
+    private fun showChooser() {
+        val context = fragment.requireContext()
+        BottomSheetCommon(
+            title = context.getString(R.string.text_image_chooser_title),
+            description = "",
+            list = mutableListOf(
+                context.getString(R.string.text_foto_camera),
+                context.getString(R.string.text_foto_galeria),
+                context.getString(R.string.action_cancel)
+            ),
+            isVisibleButtonApply = false,
+            isVisibleClearFilter = false,
+        ).apply {
+            onItemSelected = { item ->
+                when (item) {
+                    context.getString(R.string.text_foto_camera) -> openCameraWithPermission()
+                    context.getString(R.string.text_foto_galeria) -> openGallery()
+                }
+                dismissAllowingStateLoss()
+            }
+        }.show(fragment.childFragmentManager, "photo_chooser_bottom_sheet")
     }
 
     fun openGallery() {
